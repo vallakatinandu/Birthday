@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Glow text */
+.glow-text {
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.6),
+    0 0 20px rgba(236,72,153,0.8);
+}
+
+/* Shimmer text */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #fde047,
+    #f59e0b,
+    #fde047
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2.5s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% center;
+  }
+}
+
+/* Floating emojis */
+.floating-emoji {
+  position: absolute;
+  font-size: 1.8rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Animated gradient border */
+.animated-border {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#0000, #0000) padding-box,
+    linear-gradient(120deg, #ec4899, #a855f7, #3b82f6) border-box;
+  animation: borderMove 6s linear infinite;
+}
+
+@keyframes borderMove {
+  to {
+    background-position: 200% center;
+  }
+}
