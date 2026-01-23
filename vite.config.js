@@ -13,7 +13,7 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       devOptions: {
-        enabled: true, // enable PWA in dev mode
+        enabled: false, // enable PWA in dev mode
       },
       includeAssets: [
         "favicon.svg",

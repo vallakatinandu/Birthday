@@ -3,6 +3,7 @@
 @tailwind components; */
 @tailwind utilities;
 
+
 /* =====================================================
    🌍 GLOBAL SAFETY (NO HORIZONTAL SCROLL)
 ===================================================== */
@@ -287,4 +288,5 @@ canvas {
   background-size: 200% 200%;
   animation: gradientShift 6s ease infinite;
 }
+
 

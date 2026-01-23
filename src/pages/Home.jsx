@@ -11,6 +11,7 @@ import FireworksEffect from "../components/FireworksEffect";
 import BlowCandle from "../components/BlowCandle";
 import FriendshipJourney from "../components/FriendshipJourney";
 import Section from "../components/Layout/Section";
+import ThankYou from "../components/Thankyou";
 
 export default function Home() {
   const [showFireworks, setShowFireworks] = useState(false);
@@ -73,7 +74,7 @@ export default function Home() {
       {showFireworks && <FireworksEffect />}
 
       {/* 🌌 MAIN CONTENT */}
-      <div className="relative z-10 flex flex-col gap-28 py-20">
+      <div className="relative z-10 flex flex-col gap-28 ">
         <Section fullHeight>
           <BirthdayCard />
         </Section>
@@ -96,6 +97,10 @@ export default function Home() {
 
         <Section>
           <FlipCard />
+        </Section>
+
+        <Section>
+          <ThankYou />
         </Section>
       </div>
 

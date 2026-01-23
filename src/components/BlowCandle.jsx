@@ -45,7 +45,7 @@ export default function BlowCandle({ onBlow }) {
         setTimeout(() => {
           setBlown(true);
           onBlow?.();
-        }, 500);
+        }, 600);
 
         stopMic();
         return;
@@ -68,11 +68,24 @@ export default function BlowCandle({ onBlow }) {
   }, []);
 
   return (
-    <section className="mt-24 flex flex-col items-center text-center px-4">
+    <section className=" flex flex-col items-center text-center px-4">
+      {/* 🌟 Intro Text */}
+      {!blown && (
+        <div className="max-w-xl mb-18 text-white/90">
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
+            🕯️ Make a Birthday Wish
+          </h2>
+          <p className="text-base sm:text-lg leading-relaxed">
+            Close your eyes. Think of something your heart truly wants. When
+            you’re ready, blow the candle and let the magic begin ✨
+          </p>
+        </div>
+      )}
+
       {/* 🎂 Cake Container */}
       <div className="relative w-64">
         {!blown && (
-          <div className="absolute -top-14 left-1/2 -translate-x-1/2 candle-glow" />
+          <div className="absolute -top-16 left-1/2 -translate-x-1/2 candle-glow" />
         )}
 
         {/* Candle */}
@@ -88,11 +101,11 @@ export default function BlowCandle({ onBlow }) {
           )}
         </div>
 
-        {/* Cake Image */}
+        {/* Cake */}
         <img
           src={CakeImage}
           alt="Birthday Cake"
-          className="w-full h-auto rounded-xl mt-14"
+          className="w-full h-auto rounded-xl mt-14 shadow-xl"
         />
       </div>
 
@@ -100,8 +113,8 @@ export default function BlowCandle({ onBlow }) {
       {!blown && (
         <p className="mt-8 text-xl font-semibold text-white transition-all">
           {listening
-            ? "💨 Blow gently to make a wish"
-            : "🎤 Make a wish & blow the candle"}
+            ? "💨 Blow gently… your wish is listening"
+            : "🎤 Enable mic & blow the candle"}
         </p>
       )}
 
@@ -115,34 +128,46 @@ export default function BlowCandle({ onBlow }) {
         </button>
       )}
 
-      {/* 🎉 AFTER BLOW CONTENT (UNIQUE) */}
+      {/* 🎉 AFTER BLOW EXPERIENCE */}
       {blown && (
         <>
-          <p className="mt-8 text-3xl font-extrabold italic text-yellow-300 animate-fadeIn">
-            Wish you many more happy returns of the day sathuuu 💖 
+          <Confetti numberOfPieces={450} recycle={false} />
+
+          <p className="mt-10 text-3xl sm:text-4xl font-extrabold italic text-yellow-300 animate-fadeIn">
+            Happy Birthday Sathuuu 💖
           </p>
 
-          <Confetti numberOfPieces={400} recycle={false} />
+          <p className="mt-4 text-lg sm:text-xl text-white/90 max-w-xl">
+            Your wish has been sent into the universe 🕯️✨ And trust me — it’s
+            already finding its way to you.
+          </p>
 
-          {/* 🌟 Exclusive Message */}
-          <div className="mt-10 max-w-lg text-white">
-            <p className="text-lg leading-relaxed text-white/90">
-              The candle has heard your wish… 🕯️✨  
-              May the universe conspire to make it come true in the most
-              beautiful way.
+          {/* 🌟 Message Box */}
+          <div className="mt-10 max-w-lg bg-white/10 backdrop-blur rounded-2xl p-6 text-white">
+            <p className="text-base sm:text-lg leading-relaxed text-white/90">
+              Another year older, another year stronger, kinder, wiser. May this
+              new chapter bring you peace, confidence, and moments that make you
+              smile without trying 🤍
             </p>
-
-            {/* 🔮 Fun Reveal Box */}
-            <div className="mt-8 bg-white/10 backdrop-blur rounded-2xl p-6">
-              <h3 className="text-xl font-bold mb-3">✨ Today’s Blessings ✨</h3>
-              <ul className="space-y-2 text-sm">
-                <li>🌟 Unexpected joy is coming</li>
-                <li>💖 Someone is thinking of you</li>
-                <li>🚀 A new opportunity will appear soon</li>
-                <li>🍀 Luck is on your side today</li>
-              </ul>
-            </div>
           </div>
+
+          {/* 🔮 Blessings Reveal */}
+          <div className="mt-10 max-w-md bg-gradient-to-br from-pink-400/20 via-purple-400/20 to-blue-400/20 backdrop-blur rounded-2xl p-6 text-white shadow-lg">
+            <h3 className="text-xl font-bold mb-4">
+              ✨ Today’s Secret Blessings ✨
+            </h3>
+            <ul className="space-y-2 text-sm sm:text-base text-white/90">
+              <li>🌟 Unexpected joy will find you soon</li>
+              <li>💖 Someone truly appreciates you</li>
+              <li>🚀 A new opportunity is on the way</li>
+              <li>🍀 Luck is quietly working in your favor</li>
+            </ul>
+          </div>
+
+          {/* 💌 Final Line */}
+          <p className="mt-12 text-white/80 italic text-sm sm:text-base">
+            Some wishes take time — but the best ones always come true 🌙
+          </p>
         </>
       )}
     </section>

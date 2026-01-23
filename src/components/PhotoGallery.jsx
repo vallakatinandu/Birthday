@@ -2,14 +2,38 @@ import { useState } from "react";
 import ImageModal from "./ImageModal";
 
 const photos = [
-  "/images/pic1.jpg",
-  "/images/pic3.jpg",
-  "/images/pic4.jpg",
-  "/images/pic5.jpg",
-  "/images/pic6.jpg",
-  "/images/pic7.jpg",
-  "/images/pic8.jpg",
-  "/images/pic9.jpg",
+  {
+    src: "/images/pic1.jpg",
+    caption: "The beginning of countless memories 🤍",
+  },
+  {
+    src: "/images/pic3.jpg",
+    caption: "Smiles that didn’t need a reason ✨",
+  },
+  {
+    src: "/images/pic4.jpg",
+    caption: "Moments that still feel warm",
+  },
+  {
+    src: "/images/pic5.jpg",
+    caption: "Laughter we’ll never forget 😄",
+  },
+  {
+    src: "/images/pic6.jpg",
+    caption: "Captured happiness in its purest form",
+  },
+  {
+    src: "/images/pic7.jpg",
+    caption: "A memory worth a thousand words",
+  },
+  {
+    src: "/images/pic8.jpg",
+    caption: "Time paused for just a second ⏳",
+  },
+  {
+    src: "/images/pic9.jpg",
+    caption: "Forever grateful for this moment 💖",
+  },
 ];
 
 export default function PhotoGallery() {
@@ -17,18 +41,27 @@ export default function PhotoGallery() {
 
   return (
     <>
-      <div className="mt-20 w-full max-w-6xl mx-auto px-4">
-        {/* 🌟 Title */}
-        <h3 className="text-3xl sm:text-4xl font-extrabold text-center mb-12 text-white tracking-wide">
-          📸 Forever Memories
-        </h3>
+      <section className="mt-24 w-full max-w-6xl mx-auto px-4">
+        {/* 🌟 Section Intro */}
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-wide">
+            📸 Forever Memories
+          </h3>
+
+          <p className="mt-5 text-base sm:text-lg text-white/80 leading-relaxed">
+            Some moments pass quietly,  
+            but they leave behind feelings that stay forever.
+            These photos aren’t just pictures —
+            they’re little pieces of our story, frozen in time.
+          </p>
+        </div>
 
         {/* 🖼️ Gallery Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-          {photos.map((img, i) => (
+          {photos.map((photo, i) => (
             <div
               key={i}
-              onClick={() => setSelected(img)}
+              onClick={() => setSelected(photo)}
               className="
                 group relative aspect-square cursor-pointer overflow-hidden 
                 rounded-3xl 
@@ -42,7 +75,7 @@ export default function PhotoGallery() {
             >
               {/* Image */}
               <img
-                src={img}
+                src={photo.src}
                 alt={`Memory ${i + 1}`}
                 loading="lazy"
                 className="
@@ -56,23 +89,27 @@ export default function PhotoGallery() {
               <div
                 className="
                   absolute inset-0 
-                  bg-gradient-to-t from-black/60 via-black/20 to-transparent
+                  bg-gradient-to-t from-black/70 via-black/30 to-transparent
                   opacity-0 group-hover:opacity-100
                   transition-opacity duration-500
                 "
               />
 
-              {/* Hover Text */}
+              {/* Caption */}
               <div
                 className="
                   absolute inset-0 
-                  flex items-end justify-center pb-4
+                  flex flex-col items-center justify-end
+                  px-3 pb-5 text-center
                   opacity-0 group-hover:opacity-100
                   transition duration-500
                 "
               >
-                <span className="text-white text-sm font-semibold tracking-wider">
-                  View Memory ✨
+                <p className="text-white text-sm font-semibold leading-snug">
+                  {photo.caption}
+                </p>
+                <span className="mt-1 text-xs text-white/80 tracking-wide">
+                  Tap to relive ✨
                 </span>
               </div>
 
@@ -87,9 +124,24 @@ export default function PhotoGallery() {
             </div>
           ))}
         </div>
-      </div>
 
-      {/* 🔍 Modal */}
+        {/* 💭 Reflection Text */}
+        <div className="mt-16 max-w-3xl mx-auto text-center">
+          <p className="text-base sm:text-lg text-white/80 leading-relaxed">
+            Every photo here holds a feeling —
+            laughter, comfort, chaos, peace.
+            Even when time moves forward,
+            these moments stay right here,
+            exactly as they were 🤍
+          </p>
+
+          <p className="mt-4 text-white/90 font-medium">
+            Thank you for giving me memories worth keeping forever.
+          </p>
+        </div>
+      </section>
+
+      {/* 🔍 Image Modal */}
       <ImageModal image={selected} onClose={() => setSelected(null)} />
     </>
   );
